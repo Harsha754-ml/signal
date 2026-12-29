@@ -1,0 +1,14 @@
+# Local feed data and personal saved links
+SIGNAL/@Resources/Cache/*
+!SIGNAL/@Resources/Cache/README.txt
+
+# Generated test data and temporary files
+tests/runtime/
+tests/live-cache/
+__pycache__/
+*.tmp
+*.bak
+
+# Local IDE configuration
+.vscode/
+.idea/
