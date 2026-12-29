@@ -1,5 +1,7 @@
 # SIGNAL — Rainmeter
 
+[![Build SIGNAL](https://github.com/Harsha754-ml/signal/actions/workflows/build.yml/badge.svg)](https://github.com/Harsha754-ml/signal/actions/workflows/build.yml)
+
 SIGNAL is a transparent, monochrome technology-discovery widget with eight public feeds and a local personal watchlist. It has no paid backend, subscriptions, API keys or telemetry.
 
 ## Install
@@ -79,6 +81,19 @@ lua .\tests\Test-Controller.lua
 lua .\tests\Test-Settings.lua
 python .\build_package.py
 ```
+
+## Automated builds
+
+GitHub Actions builds the installer and manual ZIP on pushes to `main`, pull requests, and manual workflow runs. Open the [Build SIGNAL workflow](https://github.com/Harsha754-ml/signal/actions/workflows/build.yml), select a successful run, and download its `SIGNAL-<version>` artifact. It also includes `SHA256SUMS.txt` for package verification.
+
+To publish a new version, set the same `Version=` in both `SIGNAL/SIGNAL.ini` and `SIGNAL/Settings/Settings.ini`, commit the changes, and push a matching version tag, for example:
+
+```bash
+git tag v1.0.3
+git push origin v1.0.3
+```
+
+Use a new version tag for future releases. A matching tag automatically triggers a verified build and publishes the installer, ZIP, and checksums to GitHub Releases. Mismatched version tags fail the build. For a local clean build, run `python build_package.py --output build-output`.
 
 The tests use small synthetic XML, HTML and JSON fixtures, and a mocked Rainmeter controller. They do not modify the installed Rainmeter skins. To run the collector manually for debugging, launch `Collect.ps1` with Windows PowerShell; it supports `-Force` and `-CacheDirectory`. Rainmeter launches it hidden using a per-process execution policy override rather than modifying machine or user policy.
 

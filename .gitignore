@@ -5,6 +5,8 @@ SIGNAL/@Resources/Cache/*
 # Generated test data and temporary files
 tests/runtime/
 tests/live-cache/
+build-output/
+screenshots/.transfer-helper/
 __pycache__/
 *.tmp
 *.bak
